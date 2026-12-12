@@ -1,0 +1,13 @@
+{
+  "name": "engineering-loop",
+  "owner": { "name": "orezende" },
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
+  "plugins": [
+    {
+      "name": "engineering-loop",
+      "source": "./",
+      "description": "Runs software work as an asymmetric-effort loop: Opus decides and critiques, Sonnet executes, delivery is proven in the environment.",
+      "dependencies": ["superpowers@claude-plugins-official"]
+    }
+  ]
+}

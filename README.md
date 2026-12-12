@@ -10,18 +10,63 @@ The rule fits in one line: **whoever decides is Opus, whoever executes is Sonnet
 
 ## Requirements
 
-- Claude Code with the Workflow tool (multi-agent workflows).
-- The superpowers plugin. Skills referenced: brainstorming, test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees.
-- Node.js 18+, only to run the tests.
+- Claude Code with the Workflow tool (multi-agent workflows). The Micro regime works without it.
+- The superpowers plugin, from the official marketplace. The plugin install below brings it in as a dependency. Skills used: brainstorming, test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees.
 - The `gh` CLI, for the PR steps.
+- Node.js 18+, only to run the tests.
 
 ## Install
+
+### As a plugin (recommended)
+
+Inside Claude Code, in one step (Claude Code 2.1.275 or later):
+
+```
+/plugin install engineering-loop --marketplace orezende/engineering-loop
+```
+
+Or in two steps, which works on any version with plugin support:
+
+```
+/plugin marketplace add orezende/engineering-loop
+/plugin install engineering-loop@engineering-loop
+```
+
+From the terminal:
+
+```bash
+claude plugin marketplace add orezende/engineering-loop
+claude plugin install engineering-loop@engineering-loop --scope user
+```
+
+The install also installs and enables superpowers. If it fails with `Dependency "superpowers@claude-plugins-official" ... not found`, add the official marketplace first and run the install again:
+
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+```
+
+The skill fires on its own when you ask for development work. To call it explicitly, use `/engineering-loop:engineering-loop`. Run `/reload-plugins` to load it in a session that was already open.
+
+### Updating
+
+```bash
+claude plugin marketplace update engineering-loop
+claude plugin update engineering-loop@engineering-loop
+```
+
+Or, inside Claude Code: `/plugin`, Installed tab, "Update now". Each release bumps `version` in `.claude-plugin/plugin.json`; installs stay on their version until you update.
+
+### As a plain skill (no plugin)
 
 ```bash
 git clone https://github.com/orezende/engineering-loop ~/.claude/skills/engineering-loop
 ```
 
-Claude Code picks it up as a personal skill, and it triggers on development tasks. Optionally, add a line to `~/.claude/CLAUDE.md` asking that every development task start with the engineering-loop skill.
+Install superpowers yourself in this case: `/plugin install superpowers@claude-plugins-official`. Update with `git pull` in that folder. To share it with a team through a project repo, clone into `.claude/skills/engineering-loop` at the project root instead.
+
+### Optional: make it the default
+
+Add a line to `~/.claude/CLAUDE.md` (or to the project's `CLAUDE.md`) asking that every development task start with the engineering-loop skill. Without it, the skill still triggers on its own description.
 
 ## The effort curve
 
@@ -133,6 +178,7 @@ The tests run the three workflows with simulated agents.
 | `workflow-close.js` | Proof and retro |
 | `templates/` | The phase prompts the scripts receive through `args.templates` |
 | `tests/` | The three workflows with simulated agents: `cd tests && node --test` |
+| `.claude-plugin/` | Plugin and marketplace manifests, with superpowers as a dependency |
 | `LICENSE` | MIT license |
 
 ## License

@@ -1,0 +1,11 @@
+{
+  "name": "engineering-loop",
+  "version": "1.0.0",
+  "description": "Runs software work as an asymmetric-effort loop: Opus decides and critiques, Sonnet executes, delivery is proven in the environment.",
+  "author": { "name": "orezende" },
+  "homepage": "https://github.com/orezende/engineering-loop",
+  "repository": "https://github.com/orezende/engineering-loop",
+  "license": "MIT",
+  "keywords": ["workflow", "subagents", "spec", "tdd", "code-review"],
+  "dependencies": ["superpowers@claude-plugins-official"]
+}
