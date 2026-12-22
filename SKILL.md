@@ -35,7 +35,7 @@ Decision and adversarial critique are Opus (critique always in a separate agent 
 | Refutation of the final spec and cross-service consistency | Opus, agent separate from the author | xhigh |
 | Execution: collecting evidence, implementing, running build and tests, applying the plan, refuting a finding against its anchor, proving in the environment, git, knowledge base | Sonnet | low to high |
 
-Haiku and Fable are not used, without exception: Haiku not even for git or the knowledge base, because the saving does not pay for the rework; Fable not even in the Full regime, because the decider is Opus. Declare `model` and `effort` on every `agent()`; Opus 5.5 defaults to `medium`. `CLAUDE_CODE_SUBAGENT_MODEL` must be unset.
+Haiku and Fable are not used, without exception: Haiku not even for git or the knowledge base, because the saving does not pay for the rework; Fable not even in the Full regime, because the decider is Opus. Declare `model` and `effort` on every `agent()`; Opus 5.6 defaults to `medium`, and its levels are not equivalent to those of 5.5. `CLAUDE_CODE_SUBAGENT_MODEL` must be unset.
 
 ## 3. Mandatory gates
 
